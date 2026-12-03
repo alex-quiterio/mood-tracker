@@ -18,11 +18,13 @@ export type RealVsEstimate = {
   estimate: number;
 };
 
+/** What one dose costs in euros, or null for habits that aren't estimated (only priced habits to reduce are). */
+export const priceOf = (h: Habit): number | null =>
+  h.kind === 'reduce' && h.pricePerDose ? h.pricePerDose : null;
+
 /** The habits' estimate for some check-ins: doses × price, for priced habits to reduce. */
 export function habitEstimate(entries: Entry[], habits: Habit[]): number {
-  const price = new Map(
-    habits.filter((h) => h.kind === 'reduce' && h.pricePerDose).map((h) => [h.id, h.pricePerDose!]),
-  );
+  const price = new Map(habits.flatMap((h) => (priceOf(h) === null ? [] : [[h.id, priceOf(h)!] as const])));
   let total = 0;
   for (const e of entries) {
     for (const [id, dose] of Object.entries(e.habits?.doses ?? {}))

@@ -106,6 +106,7 @@ export const messages: Omit<Messages, 'voices'> = {
     insteadPlaceholder: '🌱 O que fizeste em vez disso? (opcional)',
     roughly: '≈ mais ou menos',
     roughlyA11y: (on) => `Mais ou menos: ${on ? 'ligado' : 'desligado'}`,
+    fromSpending: (count) => `${count} ${count === 1 ? 'acrescentada' : 'acrescentadas'} pelos gastos`,
     fewer: (unit) => `Menos ${unit}`,
     moreOf: (unit) => `Mais ${unit}`,
     countA11y: (count, unit) => `${count} ${unit}. Pressiona sem soltar para limpar.`,
@@ -187,6 +188,14 @@ export const messages: Omit<Messages, 'voices'> = {
     merchant: (total, count) => `${total} · ${count} ${count === 1 ? 'pagamento' : 'pagamentos'}`,
     notAHabit: 'Não é um hábito',
     showAll: (count) => `Mostrar os ${count}`,
+    gap: (habit, amount, count, unit) =>
+      `${habit}: mais ${amount} do que as doses registadas explicam. Cerca de ${count} ${unit} por registar?`,
+    gapReview: 'Ver onde ficariam',
+    gapHint:
+      'Repartidas pelos registos depois de cada pagamento, marcadas como corrigidas pelos gastos. Um registo onde puseste zero fica a zero.',
+    gapAddition: (day, slot, count) => `${day} · ${slot}  +${count}`,
+    gapAdd: 'Adicionar',
+    gapNotNow: 'Agora não',
   },
   overTime: {
     title: 'Gastos ao longo do tempo',

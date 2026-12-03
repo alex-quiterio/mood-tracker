@@ -106,6 +106,7 @@ export const messages: Omit<Messages, 'voices'> = {
     insteadPlaceholder: '🌱 What did you do instead? (optional)',
     roughly: '≈ roughly',
     roughlyA11y: (on: boolean) => `Roughly: ${on ? 'on' : 'off'}`,
+    fromSpending: (count: number) => `${count} added from spending`,
     fewer: (unit: string) => `Fewer ${unit}`,
     moreOf: (unit: string) => `More ${unit}`,
     countA11y: (count: number, unit: string) => `${count} ${unit}. Long press to clear.`,
@@ -189,6 +190,14 @@ export const messages: Omit<Messages, 'voices'> = {
     merchant: (total: string, count: number) => `${total} · ${count} ${count === 1 ? 'payment' : 'payments'}`,
     notAHabit: 'Not a habit',
     showAll: (count: number) => `Show all ${count}`,
+    gap: (habit: string, amount: string, count: number, unit: string) =>
+      `${habit}: ${amount} more than the logged doses explain. About ${count} ${unit} not logged?`,
+    gapReview: 'See where they would go',
+    gapHint:
+      'Spread over the check-ins after each payment, marked as corrected from spending. A check-in where you logged none stays at none.',
+    gapAddition: (day: string, slot: string, count: number) => `${day} · ${slot}  +${count}`,
+    gapAdd: 'Add them',
+    gapNotNow: 'Not now',
   },
   overTime: {
     title: 'Spent over time',

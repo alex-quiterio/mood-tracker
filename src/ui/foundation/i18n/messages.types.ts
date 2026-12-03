@@ -137,6 +137,8 @@ export type Messages = {
     insteadPlaceholder: string;
     roughly: string;
     roughlyA11y: (on: boolean) => string;
+    /** Doses a spending correction added to this check-in. */
+    fromSpending: (count: number) => string;
     fewer: (unit: string) => string;
     moreOf: (unit: string) => string;
     countA11y: (count: number, unit: string) => string;
@@ -219,6 +221,13 @@ export type Messages = {
     merchant: (total: string, count: number) => string;
     notAHabit: string;
     showAll: (count: number) => string;
+    /** More went to a habit's merchants than its logged doses explain: doses never logged? */
+    gap: (habit: string, amount: string, count: number, unit: string) => string;
+    gapReview: string;
+    gapHint: string;
+    gapAddition: (day: string, slot: string, count: number) => string;
+    gapAdd: string;
+    gapNotNow: string;
   };
   /** Real spending per week or month since the first check-in. */
   overTime: {

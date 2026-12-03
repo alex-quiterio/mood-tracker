@@ -4,6 +4,7 @@ import { StyleSheet, View } from 'react-native';
 import { Entry } from '@domain/checkins/types';
 import { Habit } from '@domain/habits/habits';
 import { MerchantLinks, spendingByCategory } from '@domain/spending/categories';
+import { doseCorrection } from '@domain/spending/doseCorrection';
 import { Payment } from '@domain/spending/payments';
 import { formatEuros } from '@ui/foundation/i18n/format';
 import { useLocale } from '@ui/foundation/i18n/LocaleContext';
@@ -14,12 +15,16 @@ import { PairedBarChart } from '@ui/kit/PairedBarChart';
 import { PressableScale } from '@ui/kit/PressableScale';
 import { Text } from '@ui/kit/Text';
 
+import { DoseCorrectionRow } from './DoseCorrectionRow';
+
 type Props = {
   entries: Entry[];
   habits: Habit[];
   payments: Payment[];
   links: MerchantLinks;
   onLink: (merchant: string, habitId: string | null) => void;
+  /** Saves check-ins the user agreed to correct with doses the spending suggests were never logged. */
+  onCorrect: (changed: Entry[]) => void;
   /** The days compared, inclusive. */
   from: string;
   to: string;
@@ -41,6 +46,7 @@ export function EstimateVsSpentCard({
   payments,
   links,
   onLink,
+  onCorrect,
   from,
   to,
   periodLabel,
@@ -49,6 +55,8 @@ export function EstimateVsSpentCard({
   const { m, locale } = useLocale();
   const [open, setOpen] = useState<string | null>(null);
   const [all, setAll] = useState(false);
+  // Corrections waved off with "Not now", until the card is shown again.
+  const [dismissed, setDismissed] = useState<string[]>([]);
   const result = spendingByCategory(entries, habits, payments, links, from, to);
   // A merchant goes with at most one habit, picked from every habit currently in use.
   const available = habits.filter((h) => !h.archived);
@@ -80,6 +88,20 @@ export function EstimateVsSpentCard({
           ) : (
             <Text style={styles.muted}>{m.compare.noCategories}</Text>
           )}
+          {result.categories.map(({ habit }) => {
+            if (dismissed.includes(habit.id)) return null;
+            const correction = doseCorrection(entries, habit, payments, links, from, to);
+            return correction ? (
+              <DoseCorrectionRow
+                key={habit.id}
+                habit={habit}
+                correction={correction}
+                entries={entries}
+                onAdd={onCorrect}
+                onDismiss={() => setDismissed([...dismissed, habit.id])}
+              />
+            ) : null;
+          })}
           {result.unlinked > 0 && (
             <Text style={styles.body}>{m.compare.unlinked(euros(result.unlinked))}</Text>
           )}

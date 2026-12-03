@@ -7,6 +7,7 @@ import {
   HabitLog,
   INSTEAD_MAX_LENGTH,
   MAX_DOSES,
+  withCount,
   activeHabits,
   countsDoses,
   toggleOption,
@@ -40,7 +41,7 @@ export function HabitLogger({ habits, log, floors, onChange }: Props) {
   const setDose = (id: string, count: number | null) => {
     const doses = { ...log.doses };
     if (count === null) delete doses[id];
-    else doses[id] = { ...doses[id], count: Math.max(floors[id] ?? 0, Math.min(MAX_DOSES, count)) };
+    else doses[id] = withCount(doses[id], Math.max(floors[id] ?? 0, Math.min(MAX_DOSES, count)));
     onChange({ ...log, doses });
   };
   const toggleApprox = (id: string) => {
@@ -68,6 +69,9 @@ export function HabitLogger({ habits, log, floors, onChange }: Props) {
               </Text>
               {balancing && <Text style={styles.floorHint}>{sweetSpotHint(h, locale)}</Text>}
               {floors[h.id] > 0 && <Text style={styles.floorHint}>{m.urge.floorHint(floors[h.id])}</Text>}
+              {!!dose?.corrected && (
+                <Text style={styles.floorHint}>{m.habits.fromSpending(dose.corrected)}</Text>
+              )}
             </View>
             <Pressable
               accessibilityRole="button"

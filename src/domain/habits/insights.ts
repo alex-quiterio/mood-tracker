@@ -212,7 +212,7 @@ export function describeLog(log: HabitLog | undefined, habits: Habit[]): string 
   if (!log) return '';
   const byId = new Map(habits.map((h) => [h.id, h]));
   const doses = Object.entries(log.doses).map(
-    ([id, d]) => `${byId.get(id)?.emoji ?? id} ${d.count}${d.approx ? '≈' : ''}`,
+    ([id, d]) => `${byId.get(id)?.emoji ?? id} ${d.count}${d.approx || d.corrected ? '≈' : ''}`,
   );
   const did = log.did.map((id) => {
     const habit = byId.get(id);

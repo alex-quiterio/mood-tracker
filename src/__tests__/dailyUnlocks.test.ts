@@ -260,7 +260,7 @@ describe('daily unlocks in exports', () => {
         { date: '2026-10-06', unlocks: 38, estimated: true, complete: true },
       ],
     });
-    expect(JSON.parse(file).version).toBe(6);
+    expect(JSON.parse(file).version).toBe(7);
     expect(JSON.parse(file).dailyUnlocks).toHaveLength(2);
     expect(parseExport(file).dailyUnlocks).toEqual([{ date: '2026-10-05', unlocks: 40 }]);
   });

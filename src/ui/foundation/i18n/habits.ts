@@ -111,7 +111,7 @@ export function promptHabitText(log: HabitLog | undefined, habits: Habit[], loca
   const m = messages(locale).prompt;
   const byId = new Map(habits.map((h) => [h.id, h]));
   const parts = Object.entries(log.doses).map(
-    ([id, d]) => `${d.approx ? m.about : ''}${d.count} ${byId.get(id)?.unit ?? id}`,
+    ([id, d]) => `${d.approx || d.corrected ? m.about : ''}${d.count} ${byId.get(id)?.unit ?? id}`,
   );
   const did = log.did.map((id) => {
     const habit = byId.get(id);

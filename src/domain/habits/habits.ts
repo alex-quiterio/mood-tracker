@@ -194,7 +194,20 @@ export function withPeriod(range: DoseRange, per: RangePeriod): DoseRange {
 export const INSTEAD_MAX_LENGTH = 200;
 export const HABIT_NAME_MAX_LENGTH = 24;
 
-export type Dose = { count: number; /** Logged from memory, not exact. */ approx?: boolean };
+export type Dose = {
+  count: number;
+  /** Logged from memory, not exact. */
+  approx?: boolean;
+  /** How many of `count` a spending correction added (estimated from bank payments, not logged); 1..count. */
+  corrected?: number;
+};
+
+/** A dose with its count changed by hand: corrected doses go first when it drops, and the mark with them. */
+export function withCount(dose: Dose | undefined, count: number): Dose {
+  const corrected = Math.min(dose?.corrected ?? 0, count);
+  const { corrected: _, ...rest } = dose ?? { count };
+  return corrected > 0 ? { ...rest, count, corrected } : { ...rest, count };
+}
 
 /** What one check-in records about habits. Absent habits weren't logged (not the same as zero). */
 export type HabitLog = {
@@ -256,7 +269,14 @@ export function parseHabitLog(value: unknown): HabitLog | undefined | null {
     const dose = d as Partial<Dose> | null;
     if (!dose || !Number.isInteger(dose.count) || dose.count! < 0 || dose.count! > MAX_DOSES) return null;
     if (dose.approx !== undefined && typeof dose.approx !== 'boolean') return null;
-    doses[id] = dose.approx ? { count: dose.count!, approx: true } : { count: dose.count! };
+    const corrected = dose.corrected;
+    if (corrected !== undefined && (!Number.isInteger(corrected) || corrected < 1 || corrected > dose.count!))
+      return null;
+    doses[id] = {
+      count: dose.count!,
+      ...(dose.approx ? { approx: true } : {}),
+      ...(corrected ? { corrected } : {}),
+    };
   }
   if (!Array.isArray(v.did) || v.did.some((id) => typeof id !== 'string')) return null;
   if (v.instead !== undefined && typeof v.instead !== 'string') return null;

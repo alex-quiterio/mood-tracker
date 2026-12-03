@@ -22,8 +22,9 @@ const FORMAT = 'mood-tracker-export';
 // v3 adds urges.
 // v4 adds the portable settings.
 // v5 adds payments imported from bank statements.
-// v6 adds the daily unlock series, each day flagged when it is estimated. Older versions still import.
-const VERSION = 6;
+// v6 adds the daily unlock series, each day flagged when it is estimated.
+// v7 adds `corrected` to doses: how many a spending correction added. Older versions still import.
+const VERSION = 7;
 
 type ExportFile = {
   format: typeof FORMAT;

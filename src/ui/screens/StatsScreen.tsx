@@ -244,6 +244,7 @@ export function StatsScreen({
           payments={store.payments}
           links={merchantHabits}
           onLink={onLinkMerchant}
+          onCorrect={store.saveMany}
           from={monday}
           to={shownUntil}
           periodLabel={isThisWeek ? m.compare.thisWeek : m.compare.thatWeek}

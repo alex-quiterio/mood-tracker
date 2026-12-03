@@ -141,6 +141,7 @@ export function HistoryScreen({
               payments={store.payments}
               links={merchantHabits}
               onLink={onLinkMerchant}
+              onCorrect={store.saveMany}
               from={addDays(today, -29)}
               to={today}
               periodLabel={m.compare.last30}

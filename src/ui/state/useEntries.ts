@@ -54,6 +54,11 @@ export function useEntries() {
   }, []);
 
   const save = useCallback((entry: Entry) => commit(upsertEntry(latest.current, entry)), [commit]);
+  /** Saves several check-ins at once, e.g. a spending correction. */
+  const saveMany = useCallback(
+    (changed: Entry[]) => commit(changed.reduce(upsertEntry, latest.current)),
+    [commit],
+  );
   const remove = useCallback(
     (date: string, slot: Slot) => commit(removeEntry(latest.current, date, slot)),
     [commit],
@@ -110,6 +115,7 @@ export function useEntries() {
     capturedDays,
     loaded,
     save,
+    saveMany,
     remove,
     importEntries,
     addUrge,
